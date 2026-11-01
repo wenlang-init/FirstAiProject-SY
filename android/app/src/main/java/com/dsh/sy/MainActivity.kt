@@ -3,12 +3,19 @@ package com.dsh.sy
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.appbar.MaterialToolbar
@@ -31,6 +38,8 @@ class MainActivity : AppCompatActivity() {
         bottomNav    = findViewById(R.id.bottomNav)
         pagerAdapter = PagerAdapter(this)
 
+        applyWindowInsets()
+
         viewPager.adapter = pagerAdapter
 
         bottomNav.setOnItemSelectedListener { item ->
@@ -43,6 +52,49 @@ class MainActivity : AppCompatActivity() {
                 bottomNav.menu.getItem(position).isChecked = true
             }
         })
+    }
+
+    /**
+     * 全面屏适配。
+     *
+     * Android 15(API 35) 起，targetSdk 35 的应用会被系统强制全面屏：内容会画进
+     * 状态栏 / 挖孔 / 手势条底下，低版本则不会 —— 这正是「新系统上顶栏顶进状态栏、
+     * 底栏点不到」的原因。这里显式声明全面屏，再把系统栏占用的区域用 padding
+     * 让出来，各版本表现就一致了。
+     */
+    @Suppress("DEPRECATION")   // statusBarColor/navigationBarColor 在 API 35 标记过时，但仍是 core 库下唯一可用的透明化手段
+    private fun applyWindowInsets() {
+        // 声明为全面屏：内容延伸到系统栏后面（Android 15 对 targetSdk 35 本来就是强制的，
+        // 这里显式声明，保证低版本上行为也一致），再由下面的 insets 把系统栏区域补回来
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+
+        // 系统栏透明，透出顶栏/底栏自己的背景色
+        window.statusBarColor = Color.TRANSPARENT
+        window.navigationBarColor = Color.TRANSPARENT
+
+        // 关掉 Android 10+ 导航栏的自动对比度压暗
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.isNavigationBarContrastEnforced = false
+        }
+
+        val root = findViewById<View>(R.id.root)
+
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            // systemBars：状态栏/导航栏/手势条；displayCutout：挖孔、刘海（横屏时在左右两侧）
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            // 键盘弹出时也要让出底部，否则输入框会被键盘盖住
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+
+            v.updatePadding(
+                left   = bars.left,
+                right  = bars.right,
+                top    = bars.top,
+                bottom = maxOf(bars.bottom, ime.bottom)
+            )
+            insets
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
