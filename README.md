@@ -7,10 +7,11 @@
 
 | 平台 | 文件 | 说明 |
 | --- | --- | --- |
-| Android | `兽音工具箱-v1.0.apk` | 约 5.8 MB，Android 8.0（API 26）及以上 |
-| Windows | `兽音工具箱-v1.0.zip` | 约 31 MB，解压后直接运行 |
+| Android | `ShouYinToolbox-v1.1.apk` | 约 5.8 MB，Android 8.0（API 26）及以上 |
+| Windows | `-v1.0.zip`（在 [v1.0](https://github.com/wenlang-init/FirstAiProject-SY/releases/tag/v1.0) 页面） | 约 31 MB，解压后直接运行 |
 
-从 [Releases](https://github.com/wenlang-init/FirstAiProject-SY/releases) 页面获取安装包。
+从 [Releases](https://github.com/wenlang-init/FirstAiProject-SY/releases) 页面获取安装包，最新版为
+[v1.1](https://github.com/wenlang-init/FirstAiProject-SY/releases/tag/v1.1)（液态玻璃 + 可拖动导航）。
 
 ## 功能
 
