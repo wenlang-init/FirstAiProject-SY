@@ -25,8 +25,8 @@ android {
         applicationId = "com.dsh.sy"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
 
         ndk {
             // arm64 / armv7 覆盖真机；x86_64 用于 PC 上的安卓模拟器调试
