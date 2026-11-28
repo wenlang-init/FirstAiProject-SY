@@ -52,4 +52,32 @@
 
     <!-- 启动图标背景（Adaptive Icon） -->
     <color name="ic_launcher_background">#E8F5EE</color>
+
+    <!-- ===== 液态玻璃 ===== -->
+    <!-- 玻璃面板：上亮下更透 -->
+    <color name="glass_fill_top">#2EFFFFFF</color>
+    <color name="glass_fill_bottom">#0FFFFFFF</color>
+    <!-- 玻璃边缘高光 -->
+    <color name="glass_stroke_top">#E6FFFFFF</color>
+    <color name="glass_stroke_bottom">#1FFFFFFF</color>
+    <!-- 按钮：半透明主色 / 次色 -->
+    <color name="glass_btn_filled">#A68EF7C0</color>
+    <color name="glass_btn_tonal">#8CCFE9DA</color>
+    <color name="glass_btn_text">#002114</color>
+    <!-- 背景色雾 -->
+    <color name="aurora_base">#F1F8F3</color>
+    <color name="aurora_1">#CC8EF7C0</color>
+    <color name="aurora_2">#B3A8D8F5</color>
+    <color name="aurora_3">#A6FFC4DE</color>
+    <color name="glass_stroke_focus">#F2FFFFFF</color>
+    <!-- 背景柔光斜带 -->
+    <color name="aurora_streak">#73FFFFFF</color>
+    <!-- 导航条本体：半透明压色，要透出底下的页面内容 -->
+    <color name="bar_fill_top">#45FFFFFF</color>
+    <color name="bar_fill_bottom">#14FFFFFF</color>
+    <!-- 导航镜片 -->
+    <color name="lens_fill_top">#40FFFFFF</color>
+    <color name="lens_fill_bottom">#12FFFFFF</color>
+    <color name="lens_rim_top">#F2FFFFFF</color>
+    <color name="lens_rim_bottom">#59FFFFFF</color>
 </resources>

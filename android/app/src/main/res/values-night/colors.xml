@@ -43,4 +43,25 @@
     <color name="inverse_primary">#006C4C</color>
 
     <color name="ic_launcher_background">#10241C</color>
+
+    <!-- ===== 液态玻璃（夜间） ===== -->
+    <color name="glass_fill_top">#1AFFFFFF</color>
+    <color name="glass_fill_bottom">#06FFFFFF</color>
+    <color name="glass_stroke_top">#80FFFFFF</color>
+    <color name="glass_stroke_bottom">#0DFFFFFF</color>
+    <color name="glass_stroke_focus">#99FFFFFF</color>
+    <color name="glass_btn_filled">#8C005138</color>
+    <color name="glass_btn_tonal">#8C324B3F</color>
+    <color name="glass_btn_text">#8EF7C0</color>
+    <color name="aurora_base">#060B09</color>
+    <color name="aurora_1">#B3006B4A</color>
+    <color name="aurora_2">#8C0E4E66</color>
+    <color name="aurora_3">#8C4A2740</color>
+    <color name="aurora_streak">#33FFFFFF</color>
+    <color name="bar_fill_top">#3DFFFFFF</color>
+    <color name="bar_fill_bottom">#0FFFFFFF</color>
+    <color name="lens_fill_top">#2EFFFFFF</color>
+    <color name="lens_fill_bottom">#0DFFFFFF</color>
+    <color name="lens_rim_top">#A6FFFFFF</color>
+    <color name="lens_rim_bottom">#3DFFFFFF</color>
 </resources>

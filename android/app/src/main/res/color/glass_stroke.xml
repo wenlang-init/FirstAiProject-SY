@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 玻璃边缘：聚焦时高光更亮 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/glass_stroke_focus" android:state_focused="true" />
+    <item android:color="@color/glass_stroke_top" />
+</selector>

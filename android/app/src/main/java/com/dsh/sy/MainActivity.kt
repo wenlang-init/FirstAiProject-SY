@@ -9,47 +9,57 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.appbar.MaterialToolbar
-import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
 
+    private lateinit var toolbar: MaterialToolbar
+    private lateinit var toolbarGlass: LiquidGlassFrame
+    private lateinit var navBar: LiquidNavBar
     private lateinit var viewPager: ViewPager2
-    private lateinit var bottomNav: BottomNavigationView
     private lateinit var pagerAdapter: PagerAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // 主题为 NoActionBar，这里手动挂上 M3 顶栏（承载 overflow 菜单）
-        setSupportActionBar(findViewById(R.id.toolbar))
-
+        toolbar      = findViewById(R.id.toolbar)
+        toolbarGlass = findViewById(R.id.toolbarGlass)
+        navBar       = findViewById(R.id.navBar)
         viewPager    = findViewById(R.id.viewPager)
-        bottomNav    = findViewById(R.id.bottomNav)
         pagerAdapter = PagerAdapter(this)
+
+        // 玻璃面板 / 导航镜片都把色雾背景当取景源；导航栏还要拿页面内容做放大
+        val aurora = findViewById<AuroraBackground>(R.id.aurora)
+        toolbarGlass.backdrop = aurora
+        navBar.backdrop = aurora
+        navBar.content = viewPager
+
+        // 主题为 NoActionBar，这里手动挂上 M3 顶栏（承载 overflow 菜单）
+        setSupportActionBar(toolbar)
 
         applyWindowInsets()
 
         viewPager.adapter = pagerAdapter
 
-        bottomNav.setOnItemSelectedListener { item ->
-            viewPager.currentItem = PagerAdapter.indexOf(item.itemId)
-            true
-        }
+        // 拖动/点按导航 → 切页
+        navBar.onSelected = { index -> viewPager.setCurrentItem(index, true) }
 
+        // 左右滑页 → 镜片跟着走
         viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
-                bottomNav.menu.getItem(position).isChecked = true
+                navBar.setCurrent(position, animate = true)
             }
         })
     }
@@ -79,7 +89,7 @@ class MainActivity : AppCompatActivity() {
 
         val root = findViewById<View>(R.id.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
             // systemBars：状态栏/导航栏/手势条；displayCutout：挖孔、刘海（横屏时在左右两侧）
             val bars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
@@ -87,15 +97,27 @@ class MainActivity : AppCompatActivity() {
             // 键盘弹出时也要让出底部，否则输入框会被键盘盖住
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
 
-            v.updatePadding(
-                left   = bars.left,
-                right  = bars.right,
-                top    = bars.top,
-                bottom = maxOf(bars.bottom, ime.bottom)
-            )
+            // 玻璃顶栏/底栏是悬浮胶囊，用 margin 让位（padding 会把胶囊内部压扁），
+            // 背景色雾继续铺满整个窗口，玻璃压在系统栏区域上才有通透感
+            toolbarGlass.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                topMargin   = bars.top + dp(8)
+                leftMargin  = bars.left + dp(12)
+                rightMargin = bars.right + dp(12)
+            }
+
+            navBar.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                bottomMargin = maxOf(bars.bottom, ime.bottom) + dp(12)
+                leftMargin   = bars.left + dp(12)
+                rightMargin  = bars.right + dp(12)
+            }
+
+            viewPager.updatePadding(left = bars.left, right = bars.right)
+
             insets
         }
     }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.menu_main, menu)

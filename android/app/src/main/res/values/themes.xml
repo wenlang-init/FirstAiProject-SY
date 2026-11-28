@@ -60,16 +60,55 @@
         <item name="android:navigationBarColor">@color/surface_container</item>
     </style>
 
-    <!-- M3 按钮：关掉默认的大写转换（中文界面不需要） -->
+    <!-- ==========================================================
+         液态玻璃：输入框 / 按钮
+         ========================================================== -->
+
+    <!-- 输入框：半透明磨砂填充 + 玻璃高光描边 + 大圆角。
+         用 OutlinedBox 打底（FilledBox 下浮动标签会与内部控件的内边距打架，
+         下拉框尤其明显）。 -->
+    <style name="Widget.Sy.TextInputLayout.Glass" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/glass_fill_top</item>
+        <item name="boxCornerRadiusTopStart">22dp</item>
+        <item name="boxCornerRadiusTopEnd">22dp</item>
+        <item name="boxCornerRadiusBottomStart">22dp</item>
+        <item name="boxCornerRadiusBottomEnd">22dp</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1dp</item>
+        <item name="boxStrokeColor">@color/glass_stroke</item>
+    </style>
+
+    <!-- 下拉选择框（继承上面的玻璃输入框，只多一个下拉图标） -->
+    <style name="Widget.Sy.TextInputLayout.Glass.Menu">
+        <item name="endIconMode">dropdown_menu</item>
+    </style>
+
+    <!-- 主按钮：半透明主色，像一块染色的玻璃 -->
     <style name="Widget.Sy.Button" parent="Widget.Material3.Button">
         <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@color/glass_btn_filled</item>
+        <item name="android:textColor">@color/glass_btn_text</item>
+        <item name="cornerRadius">22dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/glass_stroke_top</item>
+        <item name="elevation">0dp</item>
     </style>
 
     <style name="Widget.Sy.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
         <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@color/glass_btn_tonal</item>
+        <item name="android:textColor">?attr/colorOnSecondaryContainer</item>
+        <item name="cornerRadius">22dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/glass_stroke_top</item>
+        <item name="elevation">0dp</item>
     </style>
 
     <style name="Widget.Sy.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="cornerRadius">22dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/glass_stroke_top</item>
     </style>
 </resources>

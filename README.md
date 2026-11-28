@@ -76,8 +76,25 @@ MD5 · MuMu 共享文件/Download/test.bin
 - **兽音流式 API**：native 侧存在静态状态，JNI 层用 `std::mutex` 串行化，避免并发串数据。
 - **进度与取消**：native 保存 `JavaVM*`，通过 `AttachCurrentThread` 回调 Kotlin 的 `ProgressCallback`，
   回调返回 `false` 即中断计算。
-- **Material3**：DayNight 配色（跟随系统明暗自动切换）、自适应启动图标、
-  `TextInputLayout` / `MaterialAutoCompleteTextView` / `MaterialButton` / `LinearProgressIndicator`。
+- **液态玻璃视觉**（对照 Apple Liquid Glass）：底层 `AuroraBackground` 纯代码绘制
+  柔和色雾 + 斜向柔光带（用 `TileMode.REPEAT` 的渐变做，边缘天然是渐变的，看不出花纹，
+  但提供了可被边缘折射/镜片放大放大的明暗起伏）；上层 `LiquidGlassFrame` 实现三个特征：
+  1. **边缘折射**：背景整体画一份做底，再画一份放大 1.35× 的、仅裁剪到四周 12dp 环带
+     （圆角矩形 `evenOdd` 挖掉内缩一圈），于是只弯边缘、中间不变形；
+  2. **边缘高光 + 浮动阴影**：内外两道渐变描边（上亮下暗）+ `ViewOutlineProvider` 圆角阴影；
+  3. **通透**：玻璃本体只是一层很淡的渐变染色，背景细节直接透过来。
+
+  不截屏、不建离屏位图，直接把背景 View 画进面板画布（同一硬件画布），深浅两套配色随系统切换。
+- **可拖动的液态导航条**（`LiquidNavBar`，自绘，替掉 `BottomNavigationView`）：
+  **按住底栏任意位置即可拖动**，选中胶囊变成一枚玻璃透镜——镜片里把背景放大 1.35×、
+  图标与文字放大 1.16×，于是它们被撑开、边缘一圈高光、底下带投影；松手弹到最近的项并切页。
+  左右滑页时镜片也会跟着滑过去。
+- **内容从玻璃底下透出来**：页面铺满到屏幕底部（各页 `ScrollView` 留 128dp 底部空白 + `clipToPadding=false`，
+  用独立的 `paddingStart/Top/End/Bottom` 而不是复合 `padding`，否则底部留白会被覆盖），
+  内容滚到导航栏下方时不会被完全挡住——导航条只压一层半透明色 + 35% 的色雾，文字/按钮仍有约六成可见，
+  镜片里还会把这部分内容一起放大。注意不能用 `elevation` 给导航条加阴影（阴影会从半透明玻璃底下透上来发灰）。
+- **Material3**：`TextInputLayout` / `MaterialAutoCompleteTextView` / `MaterialButton` /
+  `LinearProgressIndicator`，自适应启动图标。
 
 ## 编译
 
